@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Details</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">Strings & Wood</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Guitars</a>
+                <a href="faq.html">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="detail-layout">
+            <img id="detail-img" src="" alt="Guitar Detail" class="detail-image">
+            
+            <div class="detail-info">
+                <h1 id="detail-title">Loading...</h1>
+                <h2 id="detail-price"></h2>
+                
+                <p id="detail-desc"></p>
+                
+                <ul class="detail-specs">
+                    <li id="detail-spec1"></li>
+                    <li id="detail-spec2"></li>
+                </ul>
+    
+                <a href="#" class="btn">Add to Cart</a>
+                <a href="products.html" class="back-link">Back to list</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Strings & Wood Guitar Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const products = {
+            "gibson": {
+                title: "Gibson Les Paul Standard",
+                price: "$2,499.00",
+                img: "src/gibson.jpg",
+                desc: "The standard for rock music. Mahogany body, maple top, and dual humbuckers for that thick sustain.",
+                spec1: "Body: Mahogany",
+                spec2: "Pickups: Burstbucker 61"
+            },
+            "fender": {
+                title: "Fender Telecaster",
+                price: "$1,299.00",
+                img: "src/fender.jpg",
+                desc: "The workhorse of country and indie rock. Bright, twangy, and virtually indestructible.",
+                spec1: "Body: Alder",
+                spec2: "Pickups: Single-Coil"
+            },
+            "martin": {
+                title: "Martin D-28",
+                price: "$3,100.00",
+                img: "src/martin.jpg",
+                desc: "The legendary acoustic dreadnought. Deep bass and crystal clear highs.",
+                spec1: "Body: Rosewood",
+                spec2: "Top: Sitka Spruce"
+            },
+            "ibanez": {
+                title: "Ibanez RG",
+                price: "$499.00",
+                img: "src/ibanez.jpg",
+                desc: "Built for speed and precision. Features a thin, flat Wizard neck and high-output pickups. The ultimate weapon for modern metal.",
+                spec1: "Body: Basswood",
+                spec2: "Neck: Wizard III Maple"
+            }
+        };
+    
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id');
+        const product = products[productId];
+    
+        if (product) {
+            document.getElementById('detail-title').innerText = product.title;
+            document.getElementById('detail-price').innerText = product.price;
+            document.getElementById('detail-desc').innerText = product.desc;
+            document.getElementById('detail-img').src = product.img;
+            document.getElementById('detail-spec1').innerText = product.spec1;
+            document.getElementById('detail-spec2').innerText = product.spec2;
+        } else {
+            document.querySelector('.detail-info').innerHTML = "<h1>Product not found.</h1>";
+        }
+    </script>
+
+</body>
+</html>
