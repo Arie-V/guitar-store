@@ -1,5 +1,5 @@
 Project Name: Strings & Wood - Online Guitar Store
-Creator: Ariel Veitsman
+Creator: Ariel V
 Date: December 2025
 
 Description:
